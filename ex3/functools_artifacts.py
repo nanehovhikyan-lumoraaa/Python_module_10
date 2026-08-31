@@ -17,10 +17,16 @@ def spell_reducer(spells: list[int], operation: str) -> int:
         return functools.reduce(operator.mul, spells)
 
     if operation == "max":
-        return functools.reduce(max, spells)
+        return functools.reduce(
+            lambda a, b: a if operator.gt(a, b) else b,
+            spells,
+        )
 
     if operation == "min":
-        return functools.reduce(min, spells)
+        return functools.reduce(
+            lambda a, b: a if operator.lt(a, b) else b,
+            spells,
+        )
 
     raise ValueError(f"Unknown operation: {operation}")
 
